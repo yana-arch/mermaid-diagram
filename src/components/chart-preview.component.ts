@@ -37,7 +37,7 @@ import { createPanZoomController, PAN_ZOOM } from '../shared/pan-zoom-controller
       </div>
 
       @if (error()) {
-        <div class="bg-red-900/50 border border-red-700 text-red-300 p-3 rounded-lg mb-4 text-xs shrink-0" role="alert">
+        <div class="bg-red-950/95 border border-red-500/60 text-red-100 p-3 rounded-lg mb-3 text-xs shrink-0 max-h-36 overflow-y-auto custom-scrollbar" role="alert">
           <p class="font-bold mb-1">Syntax Error</p>
           <pre class="whitespace-pre-wrap font-mono">{{ error() }}</pre>
         </div>
@@ -50,7 +50,7 @@ import { createPanZoomController, PAN_ZOOM } from '../shared/pan-zoom-controller
         <!-- Compilation Loader Overlay Mask -->
         @if (isRendering()) {
           <div class="absolute inset-0 bg-slate-950/20 backdrop-blur-[2px] pointer-events-none z-10 flex items-center justify-center transition-all duration-300">
-            <div class="flex flex-col items-center gap-3 bg-slate-900/80 backdrop-blur-md px-6 py-4 rounded-xl border border-slate-700/50 shadow-2xl">
+            <div class="flex flex-col items-center gap-3 bg-slate-900/85 backdrop-blur-md px-6 py-4 rounded-xl border border-slate-700/50 shadow-2xl">
               <div class="relative w-8 h-8">
                 <div class="absolute inset-0 border-2 border-indigo-500/20 rounded-full"></div>
                 <div class="absolute inset-0 border-2 border-t-indigo-500 border-r-indigo-500 rounded-full animate-spin"></div>
@@ -61,51 +61,55 @@ import { createPanZoomController, PAN_ZOOM } from '../shared/pan-zoom-controller
         }
         
         <!-- Zoom Level HUD Indicator -->
-        <div class="absolute top-4 left-4 z-20 pointer-events-none bg-slate-900/60 backdrop-blur px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-mono text-slate-300 border border-slate-700/50">
+        <div class="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 pointer-events-none backdrop-blur px-2.5 py-1 rounded-md text-xs font-mono tabular-nums border transition-colors"
+             [class]="controlsClass()"
+             [class.text-slate-200]="['default', 'dark', 'forest', 'cyberpunk', 'ocean'].includes(theme())"
+             [class.text-slate-700]="['neutral', 'sunset'].includes(theme())"
+             [class.text-black]="theme() === 'minimal'">
           Zoom: {{ pz.zoomPercentage() }}%
         </div>
 
         <!-- Controls Container -->
-        <div class="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
+        <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex flex-col gap-2">
           <!-- Actions -->
-          <div class="flex flex-col gap-1 backdrop-blur-sm p-1.5 rounded-lg border shadow-xl transition-colors"
+          <div class="flex flex-col gap-1 backdrop-blur-sm p-1 rounded-lg border shadow-xl transition-colors"
                [class]="controlsClass()">
-             <button (click)="copySvg()" class="p-2 sm:p-1.5 rounded transition flex justify-center items-center"
+             <button (click)="copySvg()" class="touch-target p-2 sm:p-1.5 rounded transition flex justify-center items-center"
                      [class]="buttonClass()" 
                      [title]="copyFeedback.label()"
                      [attr.aria-label]="copyFeedback.label()">
                @if(copyFeedback.copied()) {
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" sm:width="16" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-emerald-400"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
                } @else {
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" sm:width="16" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                }
              </button>
           </div>
           <!-- Zoom & Fit Controls -->
-          <div class="flex flex-col gap-1 backdrop-blur-sm p-1.5 rounded-lg border shadow-xl transition-colors"
+          <div class="flex flex-col gap-1 backdrop-blur-sm p-1 rounded-lg border shadow-xl transition-colors"
                [class]="controlsClass()">
-            <button (click)="pz.zoomIn()" class="p-2 sm:p-1.5 rounded transition flex justify-center items-center"
+            <button (click)="pz.zoomIn()" class="touch-target p-2 sm:p-1.5 rounded transition flex justify-center items-center"
                      [class]="buttonClass()" title="Zoom In" aria-label="Zoom In">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" sm:width="16" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
             </button>
-            <button (click)="autoFit()" class="p-2 sm:p-1.5 rounded transition flex justify-center items-center"
+            <button (click)="autoFit()" class="touch-target p-2 sm:p-1.5 rounded transition flex justify-center items-center"
                      [class]="buttonClass()" title="Auto Fit to Screen" aria-label="Auto Fit to Screen">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" sm:width="16" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 15v6h-6M3 9V3h6M10 14l-7 7M14 10l7-7"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 15v6h-6M3 9V3h6M10 14l-7 7M14 10l7-7"/></svg>
             </button>
-            <button (click)="resetZoom()" class="p-2 sm:p-1.5 rounded transition flex justify-center items-center"
+            <button (click)="resetZoom()" class="touch-target p-2 sm:p-1.5 rounded transition flex justify-center items-center"
                      [class]="buttonClass()" title="Reset Zoom (100%)" aria-label="Reset Zoom">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" sm:width="16" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
             </button>
-            <button (click)="pz.zoomOut()" class="p-2 sm:p-1.5 rounded transition flex justify-center items-center"
+            <button (click)="pz.zoomOut()" class="touch-target p-2 sm:p-1.5 rounded transition flex justify-center items-center"
                      [class]="buttonClass()" title="Zoom Out" aria-label="Zoom Out">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" sm:width="16" sm:height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
             </button>
           </div>
         </div>
 
         <!-- Pannable Container -->
         <div 
-          class="w-full h-full flex items-center justify-center transition-transform duration-75 origin-top-left"
+          class="w-full h-full flex items-center justify-center transition-transform duration-75 origin-top-left touch-none"
           [class.cursor-grab]="!pz.isPanning()"
           [class.cursor-grabbing]="pz.isPanning()"
           (mousedown)="pz.onMouseDown($event)"

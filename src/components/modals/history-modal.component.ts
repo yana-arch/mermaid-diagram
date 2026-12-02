@@ -13,17 +13,17 @@ import { IconComponent } from '../../shared/icon.component';
     @if (isOpen()) {
       <div class="fixed inset-0 bg-black/60 z-40 animate-fade-in backdrop-blur-sm" (click)="close.emit()"></div>
       <!-- Responsive Modal Container -->
-      <div class="hybrid-modal w-full md:max-w-4xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="history-modal-title" class="hybrid-modal w-full md:max-w-4xl">
         <!-- Drag Handle Indicator for Mobile Bottom Sheet -->
         <div class="h-1.5 w-12 bg-slate-600 rounded-full mx-auto my-3 shrink-0 md:hidden"></div>
         
         <!-- Header -->
         <div class="flex justify-between items-center px-4 pb-4 pt-2 md:pt-4 md:px-5 border-b border-slate-700 flex-shrink-0 bg-slate-800/95 backdrop-blur z-10">
           <div>
-            <h3 class="text-lg sm:text-xl font-bold text-white">History</h3>
+            <h3 id="history-modal-title" class="text-lg sm:text-xl font-bold text-white">History</h3>
             <p class="text-xs sm:text-sm text-slate-400">Manage your saved diagrams</p>
           </div>
-          <button (click)="close.emit()" class="text-slate-400 hover:text-white transition-colors p-2 hover:bg-slate-700 rounded-lg"
+          <button (click)="close.emit()" class="touch-target text-slate-400 hover:text-white transition-colors p-2 hover:bg-slate-700 rounded-lg flex items-center justify-center"
             aria-label="Close history" title="Close">
             <app-icon name="close" [size]="24" />
           </button>
@@ -38,7 +38,7 @@ import { IconComponent } from '../../shared/icon.component';
               </div>
               <input 
                 type="text" 
-                class="w-full bg-slate-900 border border-slate-600 rounded-lg pl-10 pr-4 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder-slate-500"
+                class="w-full bg-slate-900 border border-slate-600 rounded-lg pl-10 pr-4 py-2 text-base sm:text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder-slate-500"
                 placeholder="Search history..."
                 [value]="searchTerm()"
                 (input)="searchTerm.set($any($event.target).value)"
@@ -76,12 +76,12 @@ import { IconComponent } from '../../shared/icon.component';
                 </button>
                 
                 <div class="flex border-t border-slate-700/30">
-                  <button (click)="load.emit(item)" class="flex-1 py-2 text-xs font-medium text-slate-400 hover:text-white hover:bg-indigo-600/20 transition-colors flex items-center justify-center gap-1">
+                  <button (click)="load.emit(item)" class="flex-1 py-2.5 sm:py-2 text-xs font-medium text-slate-400 hover:text-white hover:bg-indigo-600/20 transition-colors flex items-center justify-center gap-1">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                     Load
                   </button>
                   <div class="w-px bg-slate-700/30"></div>
-                  <button (click)="delete.emit(item.id)" class="px-4 py-2 text-xs font-medium text-slate-400 hover:text-red-400 hover:bg-red-900/20 transition-colors flex items-center justify-center gap-1" title="Delete">
+                  <button (click)="delete.emit(item.id)" class="touch-target px-4 py-2.5 sm:py-2 text-xs font-medium text-slate-400 hover:text-red-400 hover:bg-red-900/20 transition-colors flex items-center justify-center gap-1" title="Delete" aria-label="Delete item">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                   </button>
                 </div>

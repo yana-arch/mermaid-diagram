@@ -13,14 +13,14 @@ export type { ExportFormat };
   template: `
     @if (isOpen()) {
       <div class="fixed inset-0 bg-black/70 z-50 animate-fade-in backdrop-blur-sm" (click)="close.emit()"></div>
-      <div class="hybrid-modal w-full md:max-w-md">
+      <div role="dialog" aria-modal="true" aria-labelledby="export-modal-title" class="hybrid-modal w-full md:max-w-md">
         <!-- Drag Handle Indicator for Mobile Bottom Sheet -->
         <div class="h-1.5 w-12 bg-slate-600 rounded-full mx-auto my-3 shrink-0 md:hidden"></div>
         
         <!-- Header -->
         <div class="flex justify-between items-center px-4 pb-4 pt-2 md:pt-4 md:px-5 border-b border-slate-700 shrink-0">
-          <h3 class="text-lg sm:text-xl font-bold text-white">Export Diagram</h3>
-          <button (click)="close.emit()" class="text-slate-400 hover:text-white transition-colors p-1 rounded hover:bg-slate-700" aria-label="Close" title="Close">
+          <h3 id="export-modal-title" class="text-lg sm:text-xl font-bold text-white">Export Diagram</h3>
+          <button (click)="close.emit()" class="touch-target text-slate-400 hover:text-white transition-colors p-2 rounded-lg hover:bg-slate-700 flex items-center justify-center" aria-label="Close" title="Close">
             <app-icon name="close" [size]="20" />
           </button>
         </div>

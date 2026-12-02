@@ -40,7 +40,7 @@ import { IconComponent } from "../shared/icon.component";
         @if (!store.proposedCode()) {
           <button
             (click)="copyCode()"
-            class="text-xs app-text-muted hover:text-[var(--text-main)] transition-colors flex items-center justify-center p-1 rounded hover:bg-[var(--bg-secondary)]"
+            class="touch-target text-xs app-text-muted hover:text-[var(--text-main)] transition-colors flex items-center justify-center p-1.5 rounded hover:bg-[var(--bg-secondary)]"
             [title]="copyFeedback.label()"
             [attr.aria-label]="copyFeedback.label()"
           >
@@ -95,11 +95,11 @@ import { IconComponent } from "../shared/icon.component";
         <ng-content select="[actions]"></ng-content>
       } @else {
         <div class="flex items-center gap-2 animate-fade-in shrink-0">
-          <button (click)="acceptProposal()" class="text-xs bg-emerald-600 hover:bg-emerald-500 font-bold px-3 py-1.5 rounded-md text-white transition-colors shadow-sm flex items-center gap-1">
+          <button (click)="acceptProposal()" class="text-xs bg-emerald-600 hover:bg-emerald-500 font-bold px-3 py-1.5 min-h-[34px] sm:min-h-[30px] rounded-md text-white transition-colors shadow-sm flex items-center gap-1">
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
             Accept
           </button>
-          <button (click)="discardProposal()" class="text-xs bg-slate-700 hover:bg-slate-650 font-medium px-3 py-1.5 rounded-md text-slate-200 transition-colors border border-slate-600/50 flex items-center gap-1">
+          <button (click)="discardProposal()" class="text-xs bg-slate-700 hover:bg-slate-600 font-medium px-3 py-1.5 min-h-[34px] sm:min-h-[30px] rounded-md text-slate-200 transition-colors border border-slate-600/50 flex items-center gap-1">
             <app-icon name="close" [size]="12" />
             Discard
           </button>
@@ -165,8 +165,13 @@ import { IconComponent } from "../shared/icon.component";
       }
       .editor-layer, .editor-gutter {
         font-family: "Fira Code", monospace !important;
-        font-size: 0.875rem !important;
+        font-size: 1rem !important;
         line-height: 1.5rem !important;
+      }
+      @media (min-width: 640px) {
+        .editor-layer, .editor-gutter {
+          font-size: 0.875rem !important;
+        }
       }
       .editor-layer {
         padding: 1rem !important;

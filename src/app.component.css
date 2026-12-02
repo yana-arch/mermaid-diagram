@@ -171,6 +171,14 @@
 .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
+/* Touch-first minimum hit target on coarse pointers (phones/tablets) */
+@media (pointer: coarse) {
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 /* Hybrid Drawer/Modal Styles */
 .hybrid-modal {
   position: fixed;
@@ -185,8 +193,10 @@
   border-top-right-radius: 1rem;
   border-top: 1px solid #475569;
   max-height: 85vh;
+  max-height: 85dvh;
+  overscroll-behavior: contain;
   box-shadow: 0 -4px 24px rgba(0,0,0,0.4);
-  animation: mobileSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: mobileSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   padding-bottom: env(safe-area-inset-bottom);
   overflow: hidden;
 }
@@ -202,8 +212,9 @@
     border-radius: 1rem;
     border: 1px solid #475569;
     max-height: 90vh;
+    max-height: 90dvh;
     box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-    animation: desktopCenteredScaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: desktopCenteredScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     padding-bottom: 0;
   }
 }
@@ -221,9 +232,11 @@
   border-top-left-radius: 1rem;
   border-top-right-radius: 1rem;
   border-top: 1px solid var(--border-color);
-  max-height: 82vh;
+  max-height: 85vh;
+  max-height: 85dvh;
+  overscroll-behavior: contain;
   box-shadow: 0 -8px 30px rgba(0,0,0,0.5);
-  transition: bottom 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: bottom 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   padding-bottom: env(safe-area-inset-bottom);
   overflow: hidden;
 }

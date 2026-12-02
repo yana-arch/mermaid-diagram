@@ -18,7 +18,7 @@ export interface SelectedSourceFile {
   template: `
     <div class="space-y-4">
       <div>
-        <label class="block text-sm font-medium text-slate-300 mb-2">Upload Source File</label>
+        <label class="block text-sm font-medium app-text-main mb-2">Upload Source File</label>
         <div class="relative border-2 border-dashed border-slate-600 rounded-lg p-4 sm:p-6 flex flex-col items-center justify-center text-center hover:border-indigo-500 transition-colors bg-slate-900/50 group">
           @if(!selectedFile()) {
             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 sm:h-10 sm:w-10 text-slate-500 mb-3 group-hover:text-indigo-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -47,9 +47,9 @@ export interface SelectedSourceFile {
         </div>
       </div>
       <div>
-        <label class="block text-sm font-medium text-slate-300 mb-2">Additional Instructions <span class="text-slate-500 font-normal">(Optional)</span></label>
+        <label class="block text-sm font-medium app-text-main mb-2">Additional Instructions <span class="app-text-muted font-normal">(Optional)</span></label>
         <textarea #fileInstructionInput 
-          class="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none resize-none transition-all" 
+          class="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-base sm:text-sm text-slate-200 focus:ring-2 focus:ring-indigo-500 outline-none resize-none transition-all" 
           rows="3" 
           placeholder="e.g. Visualize the relationship between classes..."></textarea>
       </div>

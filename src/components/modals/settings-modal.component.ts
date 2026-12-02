@@ -15,17 +15,17 @@ import { FormsModule } from '@angular/forms';
   template: `
     @if (isOpen()) {
       <div class="fixed inset-0 bg-black/70 z-50 animate-fade-in backdrop-blur-sm" (click)="close.emit()"></div>
-      <div class="hybrid-modal w-full md:max-w-md">
+      <div role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" class="hybrid-modal w-full md:max-w-md">
         <!-- Drag Handle Indicator for Mobile Bottom Sheet -->
         <div class="h-1.5 w-12 bg-slate-600 rounded-full mx-auto my-3 shrink-0 md:hidden"></div>
         
         <!-- Header -->
         <div class="flex justify-between items-center px-4 pb-4 pt-2 md:pt-4 md:px-5 border-b border-slate-700 bg-slate-800/95 shrink-0 z-10">
-          <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+          <h3 id="settings-modal-title" class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
             Settings
           </h3>
-          <button (click)="close.emit()" class="text-slate-400 hover:text-white transition-colors p-1 rounded hover:bg-slate-700"
+          <button (click)="close.emit()" class="touch-target text-slate-400 hover:text-white transition-colors p-2 rounded-lg hover:bg-slate-700 flex items-center justify-center"
             aria-label="Close settings" title="Close">
             <app-icon name="close" [size]="20" />
           </button>
@@ -39,7 +39,7 @@ import { FormsModule } from '@angular/forms';
             <label class="block text-sm font-medium text-slate-300 mb-1.5">Gemini API Key</label>
             <input 
               type="password" 
-              class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all placeholder-slate-600"
+              class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all placeholder-slate-600"
               placeholder="AIza..."
               [(ngModel)]="config.apiKey"
             >
@@ -55,7 +55,7 @@ import { FormsModule } from '@angular/forms';
           <div>
             <label class="block text-sm font-medium text-slate-300 mb-1.5">API Version</label>
             <select 
-              class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 outline-none appearance-none transition-all"
+              class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none appearance-none transition-all"
               [(ngModel)]="config.apiVersion"
             >
               <option value="v1beta">v1beta (Latest Features)</option>
@@ -87,7 +87,7 @@ import { FormsModule } from '@angular/forms';
               <div class="animate-fade-in relative">
                  <input 
                   type="text" 
-                  class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all placeholder-slate-600"
+                  class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all placeholder-slate-600"
                   placeholder="https://generativelanguage.googleapis.com"
                   [(ngModel)]="config.customUrl"
                 >
@@ -108,7 +108,7 @@ import { FormsModule } from '@angular/forms';
             <div class="space-y-2">
                 <div class="flex gap-2">
                     <input type="text" 
-                            class="flex-1 bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all placeholder-slate-600"
+                            class="flex-1 bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all placeholder-slate-600"
                             placeholder="e.g. gemini-2.5-flash"
                             [(ngModel)]="config.model">
                     <button (click)="fetchModels()" [disabled]="isFetchingModels()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 rounded-lg border border-slate-600 transition-colors text-xs sm:text-sm whitespace-nowrap">
@@ -137,7 +137,7 @@ import { FormsModule } from '@angular/forms';
                 <label class="block text-sm font-medium text-slate-300 mb-1.5">Thinking Level</label>
                 <div class="relative">
                   <select 
-                    class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 outline-none appearance-none transition-all"
+                    class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-slate-200 text-base sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none appearance-none transition-all"
                     [(ngModel)]="config.thinkingBudget"
                   >
                     <option [ngValue]="0">Disabled (Faster)</option>

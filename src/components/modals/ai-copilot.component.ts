@@ -22,34 +22,38 @@ export type AiTab = 'text' | 'url' | 'file';
     }
     
     <div [class.open]="store.isAiModalOpen()" 
-         class="copilot-panel h-full flex flex-col bg-[var(--bg-secondary)] border-l border-slate-700/30 overflow-hidden transition-all duration-300">
+         role="dialog"
+         aria-label="AI Copilot"
+         class="copilot-panel h-full flex flex-col bg-[var(--bg-secondary)] border-l border-[var(--border-color)] overflow-hidden transition-all duration-300">
       
       <!-- Drag Handle Indicator for Mobile Bottom Sheet -->
-      <div class="h-1.5 w-12 bg-slate-600 rounded-full mx-auto my-3 shrink-0 md:hidden"></div>
+      <div class="h-1.5 w-12 bg-slate-500/50 rounded-full mx-auto my-3 shrink-0 md:hidden"></div>
       
       <!-- Header -->
-      <div class="flex justify-between items-center px-4 pb-4 pt-2 md:pt-4 md:px-5 border-b border-slate-700/50 shrink-0">
+      <div class="flex justify-between items-center px-4 pb-4 pt-2 md:pt-4 md:px-5 border-b border-[var(--border-color)] shrink-0">
         <div class="flex flex-col gap-1.5">
           <div class="flex items-center gap-2">
              <svg class="text-indigo-400" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L12 3Z"/></svg>
-             <h3 class="text-base sm:text-lg font-bold text-white">AI Copilot</h3>
+             <h3 class="text-base sm:text-lg font-bold app-text-main">AI Copilot</h3>
           </div>
           
           <!-- Mode Toggle Switch -->
-          <div class="flex bg-slate-900/80 p-0.5 rounded-lg border border-slate-800 shrink-0">
+          <div class="flex bg-[var(--bg-main)] p-0.5 rounded-lg border border-[var(--border-color)] shrink-0">
             <button (click)="setMode('generate')" 
               [class.bg-indigo-600]="store.aiModalMode() === 'generate'" 
               [class.text-white]="store.aiModalMode() === 'generate'"
-              class="px-3 py-1 rounded-md text-[0.675rem] font-bold text-slate-400 hover:text-slate-200 transition-all">New Chart</button>
+              [class.app-text-muted]="store.aiModalMode() !== 'generate'"
+              class="px-3 py-1.5 sm:py-1 rounded-md text-xs sm:text-[0.675rem] font-bold hover:opacity-90 transition-all">New Chart</button>
             <button (click)="setMode('refine')" 
               [class.bg-indigo-600]="store.aiModalMode() === 'refine'"
               [class.text-white]="store.aiModalMode() === 'refine'" 
-              class="px-3 py-1 rounded-md text-[0.675rem] font-bold text-slate-400 hover:text-slate-200 transition-all">Refine</button>
+              [class.app-text-muted]="store.aiModalMode() !== 'refine'"
+              class="px-3 py-1.5 sm:py-1 rounded-md text-xs sm:text-[0.675rem] font-bold hover:opacity-90 transition-all">Refine</button>
           </div>
         </div>
         
         <button (click)="closeCopilot()" [disabled]="isAiLoading()" 
-          class="text-slate-400 hover:text-white transition-colors p-1.5 rounded hover:bg-slate-800 disabled:opacity-50"
+          class="touch-target app-text-muted hover:text-[var(--text-main)] transition-colors p-2 rounded-lg hover:bg-[var(--btn-hover)] disabled:opacity-50 flex items-center justify-center"
           aria-label="Close panel" title="Close">
           <app-icon name="close" [size]="18" />
         </button>
@@ -57,13 +61,13 @@ export type AiTab = 'text' | 'url' | 'file';
 
       <!-- Tabs (Only show in Generate/New Mode) -->
       @if(store.aiModalMode() === 'generate') {
-        <div class="flex border-b border-slate-700/50 px-4 sm:px-5 gap-4 shrink-0 overflow-x-auto" role="tablist">
+        <div class="flex border-b border-[var(--border-color)] px-4 sm:px-5 gap-4 shrink-0 overflow-x-auto no-scrollbar" role="tablist">
           <button (click)="setTab('text')" role="tab" [attr.aria-selected]="activeTab() === 'text'"
-            class="py-3 text-xs font-semibold border-b-2 transition-colors focus:outline-none whitespace-nowrap" [ngClass]="activeTab() === 'text' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-200'">Describe</button>
+            class="py-3 min-h-[44px] sm:min-h-0 text-xs font-semibold border-b-2 transition-colors focus:outline-none whitespace-nowrap" [ngClass]="activeTab() === 'text' ? 'border-indigo-500 text-indigo-400' : 'border-transparent app-text-muted hover:text-[var(--text-main)]'">Describe</button>
           <button (click)="setTab('url')" role="tab" [attr.aria-selected]="activeTab() === 'url'"
-            class="py-3 text-xs font-semibold border-b-2 transition-colors focus:outline-none whitespace-nowrap" [ngClass]="activeTab() === 'url' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-200'">From URL</button>
+            class="py-3 min-h-[44px] sm:min-h-0 text-xs font-semibold border-b-2 transition-colors focus:outline-none whitespace-nowrap" [ngClass]="activeTab() === 'url' ? 'border-indigo-500 text-indigo-400' : 'border-transparent app-text-muted hover:text-[var(--text-main)]'">From URL</button>
           <button (click)="setTab('file')" role="tab" [attr.aria-selected]="activeTab() === 'file'"
-            class="py-3 text-xs font-semibold border-b-2 transition-colors focus:outline-none whitespace-nowrap" [ngClass]="activeTab() === 'file' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-200'">From File</button>
+            class="py-3 min-h-[44px] sm:min-h-0 text-xs font-semibold border-b-2 transition-colors focus:outline-none whitespace-nowrap" [ngClass]="activeTab() === 'file' ? 'border-indigo-500 text-indigo-400' : 'border-transparent app-text-muted hover:text-[var(--text-main)]'">From File</button>
         </div>
       }
 
@@ -104,12 +108,12 @@ export type AiTab = 'text' | 'url' | 'file';
       </div>
 
       <!-- Action Footer -->
-      <div class="p-4 sm:p-5 border-t border-slate-700/50 bg-slate-800/20 flex justify-end gap-3 shrink-0">
+      <div class="p-4 sm:p-5 border-t border-[var(--border-color)] bg-[var(--bg-main)]/40 flex justify-end gap-3 shrink-0">
         <button (click)="closeCopilot()" [disabled]="isAiLoading()" 
-          class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors disabled:opacity-50">Cancel</button>
+          class="px-4 py-2.5 sm:py-2 text-xs font-semibold app-text-muted hover:text-[var(--text-main)] transition-colors disabled:opacity-50">Cancel</button>
         
         <button (click)="generate()" [disabled]="isAiLoading()" 
-          class="bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-600/50 text-white font-bold py-2 px-5 rounded-lg shadow-md flex items-center gap-2 transition-all text-xs">
+          class="bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-600/50 text-white font-bold py-2.5 sm:py-2 px-5 rounded-lg shadow-md flex items-center gap-2 transition-all text-xs">
            @if (isAiLoading()) {
               <svg class="animate-spin h-3.5 w-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
